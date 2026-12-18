@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a1020">
+  <title>ScholarAI — Find your future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ScholarAI home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Scholar<span class="brand-ai">AI</span><small>YOUR FUTURE, UNLOCKED</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-view="universities"><span class="nav-icon">▦</span> Universities <span class="nav-count">120+</span></button>
+        <button class="nav-item" data-view="finder"><span class="nav-icon">◎</span> Marks & Eligibility</button>
+        <button class="nav-item" data-view="scholarships"><span class="nav-icon">✧</span> Scholarships</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">♙</span> My Profile</button>
+        <button class="nav-item" data-view="assistant"><span class="nav-icon">✳</span> AI Assistant <i class="live-dot"></i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Need a little guidance?</b><p>Ask ScholarAI to help plan your next step.</p><button data-go="assistant">Talk to AI <span>↗</span></button></div>
+        <div class="profile"><div class="avatar">S</div><div><b>Student Workspace</b><small>Free account</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions"><span class="status"><i></i> Pakistan edition</span><button class="theme-toggle" id="themeToggle" type="button">☀ Light mode</button><button class="icon-btn" title="Notifications">♧</button><div class="top-avatar" id="topAvatar">S</div></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="sparkle">✦</span> YOUR EDUCATION, REIMAGINED</div><h1>Find your <span>next chapter.</span></h1><p class="subheading">Discover universities, unlock scholarships, and make your next move with confidence.</p></div>
+          <div class="welcome-date"><span class="date-icon">◷</span><span><small>YOUR JOURNEY STARTS HERE</small><b>Explore your possibilities</b></span></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-content"><div class="hero-tag"><span></span> SMART UNIVERSITY DISCOVERY</div><h2>Your ambition.<br><em>Our direction.</em></h2><p>One place to explore Pakistan's universities, check your eligibility, and discover funding opportunities.</p><button class="primary-btn" data-go="finder">Find my university <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="glow-core"><div class="cap">◆</div></div><div class="float-card float-one"><span class="float-icon">✧</span><span><small>YOUR POTENTIAL</small><b>Unlimited</b></span></div><div class="float-card float-two"><span class="float-icon purple">↗</span><span><small>NEXT STEP</small><b>Discover more</b></span></div><div class="tiny-star star-a">✦</div><div class="tiny-star star-b">✧</div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR TOOLKIT</div><h2>Everything in one place</h2></div><span class="muted">Built for your next big decision</span></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-go="universities"><div class="feature-icon blue">▦</div><div><h3>Explore universities</h3><p>Browse institutions across Pakistan.</p></div><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-go="finder"><div class="feature-icon cyan">◎</div><div><h3>Check your eligibility</h3><p>Match your marks with study options.</p></div><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-go="scholarships"><div class="feature-icon violet">✧</div><div><h3>Find scholarships</h3><p>Explore funding opportunities.</p></div><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-go="assistant"><div class="feature-icon pink">✳</div><div><h3>Ask ScholarAI</h3><p>Get guidance for your questions.</p></div><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="bottom-grid">
+          <div class="panel"><div class="panel-head"><div><div class="eyebrow">QUICK DISCOVERY</div><h3>Popular study destinations</h3></div><button class="text-btn" data-go="universities">View all →</button></div><div class="city-grid"><button class="city-card" data-city="Islamabad"><span class="city-art city-isb">ISB</span><b>Islamabad</b><small>Capital region</small></button><button class="city-card" data-city="Lahore"><span class="city-art city-lhr">LHR</span><b>Lahore</b><small>Punjab</small></button><button class="city-card" data-city="Karachi"><span class="city-art city-khi">KHI</span><b>Karachi</b><small>Sindh</small></button><button class="city-card" data-city="Peshawar"><span class="city-art city-pwr">PEW</span><b>Peshawar</b><small>Khyber Pakhtunkhwa</small></button></div></div>
+          <div class="panel insight-panel"><div class="insight-symbol">✦</div><div class="eyebrow">A NOTE FOR YOU</div><h3>Your marks are a starting point, not your limit.</h3><p>Explore multiple pathways and always confirm current admission criteria from official university sources.</p><button class="text-btn" data-go="finder">Start exploring →</button></div>
+        </div>
+        <div class="panel profile-summary" id="dashboardProfile"><div><div class="eyebrow">YOUR STUDENT PROFILE</div><h3 id="dashboardStudentName">Complete your profile</h3><p id="dashboardStudentInfo">Save your academic details to see them here.</p></div><button class="primary-btn" data-go="profile">My Profile →</button></div><div class="disclaimer">Directory data is a growing starter dataset. Verify current admissions and eligibility with official sources.</div>
+      </section>
+
+      <section class="view" id="view-universities">
+        <div class="page-heading"><div class="eyebrow">DISCOVER YOUR OPTIONS</div><h1>Universities <span>across Pakistan.</span></h1><p>Browse the included starter directory by province, city and public/private sector. More verified institutions can be added to the directory.</p></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="uniSearch" placeholder="Search university, city or program..."></div><select id="uniType"><option value="all">All sectors</option><option>Public</option><option>Private</option></select><select id="uniProvince"><option value="all">All provinces / regions</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Azad Jammu & Kashmir</option><option>Gilgit-Baltistan</option></select><select id="uniCity"><option value="all">All cities</option></select></div>
+        <div class="result-line"><span id="uniCount">Showing universities</span><span class="muted">Public & private · province and city filters</span></div>
+        <div class="university-grid" id="universityGrid"></div>
+      </section>
+
+      <section class="view" id="view-finder">
+        <div class="page-heading"><div class="eyebrow">YOUR NEXT STEP, MADE CLEAR</div><h1>Find your <span>best-fit options.</span></h1><p>Enter your academic details to see a basic marks-based shortlist from the demo directory.</p></div>
+        <div class="finder-layout"><div class="panel form-panel"><div class="panel-title"><span class="number-badge">01</span><div><h3>Your academic profile</h3><p>Tell us a little about your results.</p></div></div>
+          <form id="eligibilityForm">
+            <label>Study level<select id="studyLevel"><option>Undergraduate</option><option>Graduate</option></select></label>
+            <label>Interested field<select id="studyField"><option value="any">Any field</option><option>Computer Science</option><option>Engineering</option><option>Business</option><option>Medicine</option><option>Social Sciences</option></select></label>
+            <div class="two-fields"><label>Your obtained marks<input type="number" id="obtained" min="0" max="1100" placeholder="e.g. 850" required></label><label>Total marks<input type="number" id="total" min="1" max="1100" value="1100" required></label></div>
+            <label>Preferred province / region<select id="preferredProvince"><option value="all">Any province</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Azad Jammu & Kashmir</option><option>Gilgit-Baltistan</option></select></label><label>Preferred city<select id="preferredCity"><option value="all">Any city</option></select></label>
+            <button class="primary-btn full-btn" type="submit">Find matching options <span>→</span></button>
+          </form><p class="form-note">This is an indicative shortlist, not an admission decision. Exact program eligibility, entry tests and merit rules must be verified with each university.</p>
+        </div><div class="panel results-panel"><div class="results-empty" id="finderEmpty"><div class="empty-orb">◎</div><h3>Your matches will appear here</h3><p>Complete your profile and let ScholarAI find options to explore.</p></div><div id="finderResults" hidden></div></div></div>
+      </section>
+
+      <section class="view" id="view-scholarships">
+        <div class="page-heading"><div class="eyebrow">FUND YOUR AMBITION</div><h1>Scholarships <span>worth exploring.</span></h1><p>Explore common scholarship pathways. Availability and deadlines change—confirm with the official provider.</p></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="scholarSearch" placeholder="Search scholarship or provider..."></div><select id="scholarType"><option value="all">All categories</option><option>Merit</option><option>Need-based</option><option>Government</option><option>University</option></select></div>
+        <div class="scholarship-list" id="scholarshipList"></div>
+        <div class="disclaimer">Scholarship entries are guidance examples, not live application listings. Check eligibility, dates and application links directly with the provider.</div>
+      </section>
+
+      <section class="view" id="view-profile">
+        <div class="page-heading"><div class="eyebrow">YOUR STUDENT WORKSPACE</div><h1>My <span>profile.</span></h1><p>Save your academic information. It will appear on your dashboard on this browser.</p></div>
+        <div class="panel profile-form-panel"><div class="profile-intro"><div class="profile-large-avatar" id="profileInitial">S</div><div><h2 id="profileHeading">Your profile</h2><p>Your saved profile is stored on this browser.</p></div></div>
+          <form id="profileForm" class="profile-form"><label>Full name<input id="profileName" placeholder="e.g. Ayesha Tariq" required></label><label>Education<select id="profileEducation"><option>Matric</option><option>FSc</option><option>ICS</option><option>FA</option><option>A Levels</option><option>DAE</option><option>BS</option><option>Master's</option></select></label><label>City<input id="profileCity" placeholder="e.g. Lahore"></label><label>Academic result (percentage)<input id="profileMarks" type="number" min="0" max="100" placeholder="e.g. 85"></label><label>Field of interest<select id="profileField"><option value="">Select a field</option><option>Computer Science</option><option>Engineering</option><option>Business</option><option>Medicine</option><option>Social Sciences</option><option>Natural Sciences</option></select></label><label>Preferred sector<select id="profileSector"><option>Any Sector</option><option>Public</option><option>Private</option></select></label><label>Preferred province<select id="profileProvince"><option>Any province</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option><option>Azad Jammu & Kashmir</option><option>Gilgit-Baltistan</option></select></label><label>Preferred location<select id="profileLocation"><option>Anywhere in Pakistan</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad Capital Territory</option></select></label><div class="profile-actions"><button class="primary-btn" type="submit">Save my profile</button><button class="secondary-btn" type="button" id="clearProfile">Clear details</button></div></form>
+        </div>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="page-heading"><div class="eyebrow">YOUR PERSONAL STUDY GUIDE</div><h1>Meet <span>ScholarAI.</span></h1><p>Ask about admissions, scholarships, study paths and planning. Replies may need official verification.</p></div>
+        <div class="chat-layout"><div class="chat-panel"><div class="chat-top"><div class="bot-avatar">✳</div><div><b>ScholarAI Assistant</b><small><i></i> Ready to help · Gemini connects when configured</small></div><span class="chat-pill">STUDY GUIDE</span></div><div class="chat-messages" id="chatMessages"><div class="message bot"><div class="message-avatar">✳</div><div class="bubble"><b>Assalam-o-Alaikum! 👋</b><p>Main ScholarAI hoon. Aap university selection, marks-based options, scholarships ya career planning ke baare mein pooch sakte hain.</p></div></div></div><div class="suggestions"><button>BS Computer Science ke options?</button><button>Scholarships kahan milengi?</button><button>Admission ke liye kaise prepare karun?</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ask anything about your future..." autocomplete="off"><button type="submit" aria-label="Send message">↑</button></form><div class="chat-foot">ScholarAI can make mistakes. Verify important information with official institutions.</div></div><aside class="chat-aside"><div class="panel"><div class="eyebrow">TRY ASKING</div><h3>Good questions lead to great decisions.</h3><ul><li>Which universities offer my preferred degree?</li><li>How can I prepare for an entry test?</li><li>What funding options should I explore?</li><li>How do I compare two universities?</li></ul></div><div class="privacy-note">🔒 Your Gemini API key stays on the server when configured correctly.</div></aside></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 ScholarAI</span><span>Built to make your next step clearer <b>✦</b></span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

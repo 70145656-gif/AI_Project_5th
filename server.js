@@ -50,39 +50,46 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
   if (req.method === "GET" && url.pathname === "/api/health") {
-    return send(res, 200, JSON.stringify({ ok: true, app: "ScholarAI", aiConfigured: Boolean(process.env.GEMINI_API_KEY) }));
+    return send(res, 200, JSON.stringify({ ok: true, app: "ScholarAI", aiConfigured: Boolean(process.env.OPENROUTER_API_KEY) }));
   }
 
   if (req.method === "POST" && url.pathname === "/api/chat") {
-    if (!process.env.GEMINI_API_KEY) {
+    if (!process.env.OPENROUTER_API_KEY) {
       return send(res, 200, JSON.stringify({
         mode: "demo",
-        reply: "Gemini API key abhi configure nahi hai. Filhal main demo mode mein hoon. Live AI ke liye project folder mein .env file banayein aur GEMINI_API_KEY add karein. Main admissions, scholarships aur university selection ke liye aapko guide kar sakta hoon."
+        reply: "OpenRouter API key abhi configure nahi hai. Filhal main demo mode mein hoon. Live AI ke liye project folder mein .env file mein OPENROUTER_API_KEY add karein. Main admissions, scholarships aur university selection ke liye aapko guide kar sakta hoon."
       }));
     }
     try {
       const input = JSON.parse(await readBody(req));
       const question = String(input.message || "").trim().slice(0, 4000);
       if (!question) return send(res, 400, JSON.stringify({ error: "Message is required." }));
-      const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
+      const model = process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini";
+      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+          "HTTP-Referer": `http://localhost:${PORT}`,
+          "X-Title": "ScholarAI Pro"
+        },
         body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: "You are ScholarAI, a helpful Pakistan-focused university admissions and scholarship guide. Reply in the language used by the student (Urdu, Roman Urdu, or English). Be clear and practical. Never invent current deadlines, fees, eligibility rules, or official announcements. If details may change, tell the student to verify on the institution's official website." }]
-          },
-          contents: [{ role: "user", parts: [{ text: question }] }],
-          generationConfig: { temperature: 0.4, maxOutputTokens: 800 }
+          model,
+          messages: [
+            { role: "system", content: "You are ScholarAI, a helpful Pakistan-focused university admissions and scholarship guide. Reply in the language used by the student (Urdu, Roman Urdu, or English). Be clear and practical. Never invent current deadlines, fees, eligibility rules, or official announcements. If details may change, tell the student to verify on the institution's official website." },
+            { role: "user", content: question }
+          ],
+          temperature: 0.4,
+          max_tokens: 800
         })
       });
       const data = await response.json();
       if (!response.ok) {
-        const message = data?.error?.message || "Gemini request failed.";
+        const message = data?.error?.message || "OpenRouter request failed.";
         return send(res, 502, JSON.stringify({ error: message }));
       }
-      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Mujhe jawab generate karne mein problem hui. Dobara try karein.";
-      return send(res, 200, JSON.stringify({ mode: "gemini", reply }));
+      const reply = data?.choices?.[0]?.message?.content || "Mujhe jawab generate karne mein problem hui. Dobara try karein.";
+      return send(res, 200, JSON.stringify({ mode: "openrouter", reply }));
     } catch (error) {
       return send(res, 500, JSON.stringify({ error: error.message || "Server error" }));
     }
@@ -106,5 +113,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`ScholarAI is running at http://localhost:${PORT}`);
-  console.log(`Gemini AI: ${process.env.GEMINI_API_KEY ? "configured" : "demo mode (add .env key to enable)"}`);
+  console.log(`OpenRouter AI: ${process.env.OPENROUTER_API_KEY ? "configured" : "demo mode (add .env key to enable)"}`);
 });

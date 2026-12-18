@@ -19,15 +19,14 @@ node server.js
 
 No `npm install` is required.
 
-## Enable Gemini AI (optional)
-1. Copy `.env.example` and rename the copy to `.env`.
-2. Get a Gemini API key from <https://aistudio.google.com/app/apikey>.
-3. Put the key after `GEMINI_API_KEY=` in `.env`.
-4. Restart the server (`Ctrl+C`, then `node server.js`).
+## Enable OpenRouter AI
+1. Put your OpenRouter API key after `OPENROUTER_API_KEY=` in `.env`.
+2. Optionally set `OPENROUTER_MODEL` to a model available to your OpenRouter account. The default is `openai/gpt-4o-mini`.
+3. Restart the server (`Ctrl+C`, then `node server.js`).
 
 The key is read by the Node server and is not included in browser JavaScript. Never commit `.env` to GitHub.
 
-If the chosen Gemini model is unavailable to your API key, change `GEMINI_MODEL` in `.env` to a model currently listed in your Google AI Studio account.
+The key is read by the Node server and is not included in browser JavaScript. Never commit `.env` to GitHub. OpenRouter model availability and pricing can vary by account and provider.
 
 ## What's included
 - Responsive premium dark dashboard
@@ -38,7 +37,7 @@ If the chosen Gemini model is unavailable to your API key, change `GEMINI_MODEL`
 - Marks-based indicative discovery tool
 - Scholarship discovery cards
 - Profile-based discovery shortlist with field, marks, province and city filters
-- ScholarAI chat endpoint with Gemini integration or safe demo response
+- ScholarAI chat endpoint with OpenRouter integration or safe demo response
 - Health endpoint at `/api/health`
 
 ## Important data note
@@ -52,4 +51,4 @@ The included university and scholarship entries are a starter/demo directory, no
 - Add user accounts, saved items, notifications and production deployment configuration.
 
 ## Free-tier note
-This starter can be run locally without paid services. Gemini and Supabase have plan limits and terms that may change; check current provider quotas. Vercel static hosting is not configured in this starter because the Node API server needs a compatible Node hosting target or a separate serverless deployment adaptation.
+This starter can be run locally without paid services. OpenRouter and Supabase have plan limits and terms that may change; check current provider quotas. Vercel static hosting is not configured in this starter because the Node API server needs a compatible Node hosting target or a separate serverless deployment adaptation.
